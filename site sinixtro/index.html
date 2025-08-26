@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Introdução com a Pokébola -->
+    <div id="intro">
+        <div id="pokeball">
+            <div class="top"></div>
+            <div class="bottom"></div>
+        </div>
+        <div id="intro-text">
+            <h2>Carregando Pokédex...</h2>
+            <button id="startBtn" onclick="startApp()">Começar</button>
+        </div>
+    </div>
+
+    <!-- O conteúdo do site está escondido inicialmente -->
+    <div id="main-content" style="display: none;">
+        <!-- Header 3D -->
+        <header>
+            <div class="header-content">
+                <h1>Pokédex Digital</h1>
+                <input type="text" id="search" placeholder="Buscar Pokémon..." oninput="searchPokemon()">
+            </div>
+        </header>
+
+        <!-- Carrossel de Pokémons -->
+        <section id="pokedex">
+            <!-- Aqui será inserido dinamicamente os cards de Pokémon -->
+        </section>
+
+        <!-- Modal de Detalhes do Pokémon -->
+        <div id="pokemon-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modal-title"></h2>
+                <div class="carousel">
+                    <button class="carousel-btn prev" onclick="prevPokemon()">❮</button>
+                    <img id="modal-img" src="" alt="Pokémon">
+                    <button class="carousel-btn next" onclick="nextPokemon()">❯</button>
+                </div>
+                <p id="modal-description"></p>
+                <p id="modal-type"></p>
+                <p id="modal-abilities"></p>
+                <p id="modal-class"></p>
+                <button class="back-btn" onclick="closeModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
